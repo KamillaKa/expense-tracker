@@ -16,7 +16,7 @@ export function isIsoDate(value: string): boolean {
 }
 
 export function isStoredDescription(value: unknown): value is string {
-  return typeof value === 'string' && value.length >= 1 && value.length <= 80 && value.trim() === value;
+  return typeof value === 'string' && value.length <= 80 && value.trim() === value;
 }
 
 export function parseAmount(raw: string): ParseResult<number> {
@@ -50,7 +50,6 @@ export function parseDate(raw: string): ParseResult<string> {
 
 export function parseDescription(raw: string): ParseResult<string> {
   const value = raw.trim();
-  if (value === '') return { ok: false, message: 'Enter a description.' };
   if (value.length > 80) return { ok: false, message: 'Description must be 80 characters or fewer.' };
   return { ok: true, value };
 }

@@ -54,7 +54,7 @@
         <section class="panel" aria-labelledby="add-heading">
           <h2 id="add-heading">Add transaction</h2>
           <form id="transaction-form" autocomplete="off" novalidate>
-            <p class="form-note">All fields are required.</p>
+            <p class="form-note">All fields are required except Description.</p>
             <p id="form-error" class="form-error" role="alert" hidden></p>
 
             <fieldset class="field" id="type-fieldset" aria-describedby="type-error">
@@ -109,13 +109,12 @@
             </div>
 
             <div class="field">
-              <label for="description">Description</label>
+              <label for="description">Description (optional)</label>
               <input
                 id="description"
                 name="description"
                 type="text"
                 maxlength="80"
-                required
                 autocomplete="off"
                 aria-describedby="description-error"
               />

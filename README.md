@@ -42,4 +42,4 @@ Publishing still requires Pages to be enabled for this repository (Settings → 
 
 `localStorage` key: `expense-tracker.transactions`.
 
-The value is a JSON array. Each transaction has `id`, `type` (`income` or `expense`), `amount` (integer cents), `category`, `description`, `date` (`YYYY-MM-DD`), and `createdAt`. Amounts display as euros.
+The value is a JSON array. Each transaction has `id`, `type` (`income` or `expense`), `amount` (integer cents), `category`, `description` (optional), `date` (`YYYY-MM-DD`), and `createdAt`. Amounts display as euros.

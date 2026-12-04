@@ -335,8 +335,9 @@ function addTransaction(transaction: Transaction): void {
   const totals = totalsFor(state.transactions);
   const hidden = !matchesFilters(transaction, state.filterType, state.filterCategory);
   const hiddenText = hidden ? ' It is hidden by the current filters.' : '';
+  const descriptionText = transaction.description ? ` for ${transaction.description}` : '';
   announce(
-    `Added ${transaction.type} of ${formatCents(transaction.amount)} for ${transaction.description}.${hiddenText} Balance is ${formatBalance(totals.balanceCents)}.`,
+    `Added ${transaction.type} of ${formatCents(transaction.amount)}${descriptionText}.${hiddenText} Balance is ${formatBalance(totals.balanceCents)}.`,
   );
   if (saveError) showNotice(saveError);
   amountInput.focus();
@@ -351,8 +352,9 @@ function removeTransaction(id: string): void {
   const saveError = saveTransactions(state.transactions);
   const counts = render();
   const totals = totalsFor(state.transactions);
+  const descriptionText = existing.description ? ` ${existing.description}.` : '';
   announce(
-    `Deleted ${existing.description}. ${countText(counts.shown, counts.total)}. Balance is ${formatBalance(totals.balanceCents)}.`,
+    `Deleted${descriptionText} ${countText(counts.shown, counts.total)}. Balance is ${formatBalance(totals.balanceCents)}.`,
   );
   if (saveError) showNotice(saveError);
   listHeading.focus();
