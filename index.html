@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Track personal income and expenses in your browser. Categorize transactions, filter them, and see your balance."
+    />
+    <meta name="theme-color" content="#134e4a" />
+    <title>Expense Tracker</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <p class="eyebrow">Personal finance</p>
+        <h1>Expense Tracker</h1>
+        <p class="lede">Add income and expenses, filter by category, and keep an eye on your balance.</p>
+      </div>
+    </header>
+    <main id="main" class="wrap page">
+      <noscript>
+        <p class="notice">JavaScript is required to use this expense tracker.</p>
+      </noscript>
+      <p id="live-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div id="storage-notice" class="notice" hidden role="alert">
+        <p id="storage-notice-text"></p>
+        <button type="button" id="dismiss-notice">Dismiss</button>
+      </div>
+
+      <section class="summary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading" class="visually-hidden">Overview</h2>
+        <div class="summary-grid">
+          <article class="stat stat-balance">
+            <h3>Balance</h3>
+            <p id="total-balance" class="money" data-state="zero">0,00 €</p>
+          </article>
+          <article class="stat">
+            <h3>Income</h3>
+            <p id="total-income" class="money money-income">0,00 €</p>
+          </article>
+          <article class="stat">
+            <h3>Expenses</h3>
+            <p id="total-expenses" class="money money-expense">0,00 €</p>
+          </article>
+        </div>
+        <p class="summary-note">Totals include every saved transaction, not only the filtered list.</p>
+      </section>
+
+      <div class="dashboard">
+        <section class="panel" aria-labelledby="add-heading">
+          <h2 id="add-heading">Add transaction</h2>
+          <form id="transaction-form" autocomplete="off" novalidate>
+            <p class="form-note">All fields are required.</p>
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+
+            <fieldset class="field" id="type-fieldset" aria-describedby="type-error">
+              <legend>Type</legend>
+              <div class="type-options">
+                <label class="choice">
+                  <input id="type-expense" type="radio" name="type" value="expense" checked />
+                  Expense
+                </label>
+                <label class="choice">
+                  <input id="type-income" type="radio" name="type" value="income" />
+                  Income
+                </label>
+              </div>
+              <p id="type-error" class="field-error" hidden></p>
+            </fieldset>
+
+            <div class="field">
+              <label for="amount">Amount (EUR)</label>
+              <input
+                id="amount"
+                name="amount"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                required
+                aria-describedby="amount-error"
+              />
+              <p id="amount-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category" required aria-describedby="category-error">
+                <option value="">Select a category</option>
+              </select>
+              <p id="category-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="date">Date</label>
+              <input
+                id="date"
+                name="date"
+                type="date"
+                required
+                min="1970-01-01"
+                max="2099-12-31"
+                aria-describedby="date-error"
+              />
+              <p id="date-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="description">Description</label>
+              <input
+                id="description"
+                name="description"
+                type="text"
+                maxlength="80"
+                required
+                autocomplete="off"
+                aria-describedby="description-error"
+              />
+              <p id="description-error" class="field-error" hidden></p>
+            </div>
+
+            <button type="submit" class="button button-primary">Add transaction</button>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="list-heading">
+          <div class="list-header">
+            <h2 id="list-heading" tabindex="-1">Transactions</h2>
+            <p id="list-count" class="list-count">0 transactions</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filter transactions">
+            <div class="field">
+              <label for="filter-type">Type</label>
+              <select id="filter-type">
+                <option value="all">All</option>
+                <option value="income">Income</option>
+                <option value="expense">Expenses</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-category">Category</label>
+              <select id="filter-category">
+                <option value="all">All categories</option>
+              </select>
+            </div>
+            <button type="button" class="button button-ghost" id="clear-filters">Clear filters</button>
+          </div>
+          <div id="empty-state" class="empty" hidden>
+            <h3 id="empty-title">No transactions yet</h3>
+            <p id="empty-text">Add an income or expense and it will show up here.</p>
+          </div>
+          <ul id="transaction-list" class="transactions"></ul>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Transactions are stored only in this browser.</p>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
