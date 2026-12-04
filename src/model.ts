@@ -5,6 +5,7 @@ export const CATEGORIES = [
   { id: 'freelance', label: 'Freelance', type: 'income' },
   { id: 'investments', label: 'Investments', type: 'income' },
   { id: 'gifts', label: 'Gifts', type: 'income' },
+  { id: 'social-security-benefits', label: 'Social Security Benefits', type: 'income' },
   { id: 'other-income', label: 'Other', type: 'income' },
   { id: 'food', label: 'Food', type: 'expense' },
   { id: 'transport', label: 'Transport', type: 'expense' },

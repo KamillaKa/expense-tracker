@@ -125,35 +125,39 @@
           </form>
         </section>
 
-        <section class="panel" aria-labelledby="list-heading">
-          <div class="list-header">
-            <h2 id="list-heading" tabindex="-1">Transactions</h2>
-            <p id="list-count" class="list-count">0 transactions</p>
-          </div>
-          <div class="filters" role="group" aria-label="Filter transactions">
-            <div class="field">
-              <label for="filter-type">Type</label>
-              <select id="filter-type">
-                <option value="all">All</option>
-                <option value="income">Income</option>
-                <option value="expense">Expenses</option>
-              </select>
+        <div class="activity-layout">
+          <section class="panel" aria-labelledby="list-heading">
+            <div class="list-header">
+              <h2 id="list-heading" tabindex="-1">Transactions</h2>
+              <p id="list-count" class="list-count">0 transactions</p>
             </div>
-            <div class="field">
-              <label for="filter-category">Category</label>
-              <select id="filter-category">
-                <option value="all">All categories</option>
-              </select>
+            <div class="filters" role="group" aria-label="Filter transactions">
+              <div class="field">
+                <label for="filter-type">Type</label>
+                <select id="filter-type">
+                  <option value="all">All</option>
+                  <option value="income">Income</option>
+                  <option value="expense">Expenses</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="filter-category">Category</label>
+                <select id="filter-category">
+                  <option value="all">All categories</option>
+                </select>
+              </div>
+              <button type="button" class="button button-ghost" id="clear-filters">Clear filters</button>
             </div>
-            <button type="button" class="button button-ghost" id="clear-filters">Clear filters</button>
-          </div>
-          <div id="empty-state" class="empty" hidden>
-            <h3 id="empty-title">No transactions yet</h3>
-            <p id="empty-text">Add an income or expense and it will show up here.</p>
-          </div>
-          <ul id="transaction-list" class="transactions"></ul>
-          <section class="category-chart" aria-labelledby="chart-heading">
-            <h3 id="chart-heading">Expense breakdown by category</h3>
+            <div class="transaction-scroll" role="region" aria-label="Transactions list" tabindex="0">
+              <div id="empty-state" class="empty" hidden>
+                <h3 id="empty-title">No transactions yet</h3>
+                <p id="empty-text">Add an income or expense and it will show up here.</p>
+              </div>
+              <ul id="transaction-list" class="transactions"></ul>
+            </div>
+          </section>
+          <section class="panel category-chart" aria-labelledby="chart-heading">
+            <h2 id="chart-heading">Expense breakdown by category</h2>
             <div class="chart-content">
               <div
                 id="category-pie"
@@ -164,7 +168,7 @@
               <div id="chart-legend" class="chart-legend"></div>
             </div>
           </section>
-        </section>
+        </div>
       </div>
     </main>
     <footer class="site-footer">

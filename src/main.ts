@@ -254,8 +254,10 @@ function renderCategoryChart(transactions: readonly Transaction[]): void {
     swatch.style.backgroundColor = color;
 
     const label = document.createElement('span');
+    label.className = 'chart-category-label';
     label.textContent = categoryLabel(entry.category);
     const value = document.createElement('strong');
+    value.className = 'chart-category-value';
     value.textContent = formatCents(entry.amount);
     legendItem.append(swatch, label, value);
     chartLegend.append(legendItem);

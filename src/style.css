@@ -85,7 +85,7 @@ select {
 
 .wrap,
 .page {
-  width: min(1040px, calc(100% - 2rem));
+  width: min(1440px, calc(100% - 2rem));
   margin-inline: auto;
 }
 
@@ -220,6 +220,14 @@ select {
   gap: 1.25rem;
   margin-top: 1.25rem;
   align-items: start;
+}
+
+.activity-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(19rem, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  min-width: 0;
 }
 
 .panel {
@@ -432,9 +440,23 @@ fieldset[aria-invalid='true'] .type-options {
   margin-bottom: 0.25rem;
 }
 
+.transaction-scroll {
+  margin-top: 1rem;
+  max-height: 40rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding-right: 0.35rem;
+}
+
+.transaction-scroll:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .transactions {
   list-style: none;
-  margin: 1rem 0 0;
+  margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -442,25 +464,22 @@ fieldset[aria-invalid='true'] .type-options {
 }
 
 .category-chart {
-  margin-top: 1.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
+  min-width: 0;
 }
 
-.category-chart h3 {
-  font-size: 1rem;
+.category-chart h2 {
   margin-bottom: 0.9rem;
 }
 
 .chart-content {
   display: grid;
-  grid-template-columns: 10rem minmax(0, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 0.75rem;
   align-items: center;
 }
 
 .category-pie {
-  width: 10rem;
+  width: 7rem;
   aspect-ratio: 1;
   border-radius: 50%;
   box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
@@ -483,14 +502,21 @@ fieldset[aria-invalid='true'] .type-options {
 
 .chart-legend-item {
   display: grid;
-  grid-template-columns: 0.75rem minmax(0, 1fr) auto;
+  grid-template-columns: 0.75rem minmax(0, 1fr) max-content;
   gap: 0.5rem;
   align-items: center;
   font-size: 0.88rem;
+  min-width: 0;
 }
 
-.chart-legend-item strong {
+.chart-category-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.chart-category-value {
   white-space: nowrap;
+  text-align: right;
 }
 
 .chart-swatch {
@@ -585,7 +611,7 @@ fieldset[aria-invalid='true'] .type-options {
   padding-bottom: 2rem;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1180px) {
   .dashboard {
     grid-template-columns: 1fr;
   }
@@ -604,6 +630,10 @@ fieldset[aria-invalid='true'] .type-options {
     display: grid;
     grid-template-columns: 1fr;
     align-items: stretch;
+  }
+
+  .activity-layout {
+    grid-template-columns: 1fr;
   }
 
   .chart-content {
