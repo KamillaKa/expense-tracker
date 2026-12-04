@@ -7,6 +7,7 @@ import {
   matchesFilters,
   sortTransactions,
   totalsFor,
+  type CategoryId,
   type CategoryFilter,
   type Transaction,
   type TransactionType,
@@ -53,6 +54,8 @@ const emptyState = requireTag('empty-state', 'div');
 const emptyTitle = requireTag('empty-title', 'h3');
 const emptyText = requireTag('empty-text', 'p');
 const list = requireTag('transaction-list', 'ul');
+const categoryPie = requireTag('category-pie', 'div');
+const chartLegend = requireTag('chart-legend', 'div');
 const liveStatus = requireTag('live-status', 'p');
 
 const state: {
@@ -197,6 +200,77 @@ function renderSummary(): void {
     totals.balanceCents > 0 ? 'positive' : totals.balanceCents < 0 ? 'negative' : 'zero';
 }
 
+const chartColors = [
+  '#2f7d73',
+  '#ef8354',
+  '#5c75b8',
+  '#d4a72c',
+  '#8b6bb3',
+  '#b85c6a',
+  '#4e9b65',
+  '#557d9c',
+];
+
+function renderCategoryChart(transactions: readonly Transaction[]): void {
+  const totals = new Map<CategoryId, number>();
+  for (const transaction of transactions) {
+    if (transaction.type !== 'expense') continue;
+    totals.set(
+      transaction.category,
+      (totals.get(transaction.category) ?? 0) + transaction.amount,
+    );
+  }
+
+  const entries = Array.from(totals.entries())
+    .map(([category, amount]) => ({ category, amount }))
+    .sort((left, right) => right.amount - left.amount);
+
+  chartLegend.replaceChildren();
+  if (entries.length === 0) {
+    categoryPie.style.background = 'var(--bg)';
+    categoryPie.classList.add('is-empty');
+    categoryPie.setAttribute('aria-label', 'No transaction data to display');
+    const empty = document.createElement('p');
+    empty.textContent = 'No data';
+    chartLegend.append(empty);
+    return;
+  }
+
+  const total = entries.reduce((sum, entry) => sum + entry.amount, 0);
+  let start = 0;
+  const stops: string[] = [];
+  for (let index = 0; index < entries.length; index += 1) {
+    const entry = entries[index];
+    const color = chartColors[index % chartColors.length];
+    const end = start + (entry.amount / total) * 100;
+    stops.push(`${color} ${start}% ${end}%`);
+    start = end;
+
+    const legendItem = document.createElement('div');
+    legendItem.className = 'chart-legend-item';
+
+    const swatch = document.createElement('span');
+    swatch.className = 'chart-swatch';
+    swatch.style.backgroundColor = color;
+
+    const label = document.createElement('span');
+    label.textContent = categoryLabel(entry.category);
+    const value = document.createElement('strong');
+    value.textContent = formatCents(entry.amount);
+    legendItem.append(swatch, label, value);
+    chartLegend.append(legendItem);
+  }
+
+  categoryPie.classList.remove('is-empty');
+  categoryPie.style.background = `conic-gradient(${stops.join(', ')})`;
+  categoryPie.setAttribute(
+    'aria-label',
+    `Expense category breakdown: ${entries
+      .map((entry) => `${categoryLabel(entry.category)}, ${formatCents(entry.amount)}`)
+      .join('; ')}`,
+  );
+}
+
 function renderTransaction(transaction: Transaction, isNew: boolean): HTMLLIElement {
   const item = document.createElement('li');
   item.className = `transaction ${transaction.type === 'income' ? 'is-income' : 'is-expense'}`;
@@ -269,6 +343,7 @@ function renderTransactions(): { shown: number; total: number } {
   const visible = state.transactions.filter((transaction) =>
     matchesFilters(transaction, state.filterType, state.filterCategory),
   );
+  renderCategoryChart(visible);
   if (
     state.pendingDeleteId !== null &&
     !visible.some((transaction) => transaction.id === state.pendingDeleteId)

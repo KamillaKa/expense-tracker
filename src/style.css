@@ -441,6 +441,64 @@ fieldset[aria-invalid='true'] .type-options {
   gap: 0.75rem;
 }
 
+.category-chart {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.category-chart h3 {
+  font-size: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.chart-content {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.category-pie {
+  width: 10rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+.category-pie.is-empty {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  box-shadow: none;
+}
+
+.chart-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.chart-legend-item {
+  display: grid;
+  grid-template-columns: 0.75rem minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.88rem;
+}
+
+.chart-legend-item strong {
+  white-space: nowrap;
+}
+
+.chart-swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 3px;
+}
+
 .transaction {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
@@ -546,6 +604,14 @@ fieldset[aria-invalid='true'] .type-options {
     display: grid;
     grid-template-columns: 1fr;
     align-items: stretch;
+  }
+
+  .chart-content {
+    grid-template-columns: 8rem minmax(0, 1fr);
+  }
+
+  .category-pie {
+    width: 8rem;
   }
 
   .transaction {

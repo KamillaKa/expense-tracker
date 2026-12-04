@@ -152,6 +152,18 @@
             <p id="empty-text">Add an income or expense and it will show up here.</p>
           </div>
           <ul id="transaction-list" class="transactions"></ul>
+          <section class="category-chart" aria-labelledby="chart-heading">
+            <h3 id="chart-heading">Expense breakdown by category</h3>
+            <div class="chart-content">
+              <div
+                id="category-pie"
+                class="category-pie"
+                role="img"
+                aria-label="No transaction data to display"
+              ></div>
+              <div id="chart-legend" class="chart-legend"></div>
+            </div>
+          </section>
         </section>
       </div>
     </main>
